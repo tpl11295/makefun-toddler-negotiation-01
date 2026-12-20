@@ -10,6 +10,8 @@ TEXT = "One more story and you can have my dinosaur. But only the green one. The
 
 assert 1 <= len(TEXT) <= 120, f"entry must be 1-120 chars, got {len(TEXT)}"
 assert "\n" not in TEXT, "entry must be exactly one line"
+assert TEXT == TEXT.strip(), "no leading/trailing padding (criterion 5)"
+assert TEXT.endswith("."), "single spoken sentence, ends on the punch"
 
 out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out_dir, exist_ok=True)
